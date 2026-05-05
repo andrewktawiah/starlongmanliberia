@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Haven | Premium Kids Bookstore</title>
+    <!-- Google Fonts for a friendly, rounded typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --royal-blue: #002366;
+        --soft-white: #f8faff;
+        --accent-red: #e63946;
+        --shadow-color: rgba(0, 35, 102, 0.2);
+        --transition-speed: 0.8s;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Quicksand", sans-serif;
+        background-color: var(--soft-white);
+        overflow: hidden; /* Prevent scrolling during loading */
+        height: 100vh;
+        width: 100vw;
+      }
+
+      /* Preloader Container */
+      #preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at center, #ffffff 0%, #e0e7ff 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition:
+          opacity var(--transition-speed) ease-in-out,
+          visibility var(--transition-speed);
+      }
+
+      #preloader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      /* Company Logo Bouncing Wrapper */
+      .logo-wrapper {
+        margin-bottom: 2rem;
+        filter: drop-shadow(0 10px 15px var(--shadow-color));
+        animation: logoBounce 2s ease-in-out infinite;
+      }
+
+      /* Stylized Company Logo using CSS and SVG shapes */
+      .company-logo {
+        width: 100px;
+        height: 100px;
+        background: var(--royal-blue);
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        border: 4px solid white;
+        box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2);
+      }
+
+      .logo-initials {
+        font-family: "Fredoka One", cursive;
+        color: white;
+        font-size: 2.5rem;
+        line-height: 1;
+        letter-spacing: -2px;
+      }
+
+      .logo-accent {
+        position: absolute;
+        bottom: -5px;
+        right: -5px;
+        width: 30px;
+        height: 30px;
+        background: var(--accent-red);
+        border-radius: 50%;
+        border: 3px solid white;
+      }
+
+      @keyframes logoBounce {
+        0%,
+        100% {
+          transform: translateY(0) scale(1) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-30px) scale(1.05) rotate(5deg);
+        }
+      }
+
+      /* Bookstore Text */
+      .brand-text {
+        font-family: "Fredoka One", cursive;
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        color: var(--royal-blue);
+        display: flex;
+        gap: 4px;
+        text-shadow:
+          3px 3px 0px #fff,
+          6px 6px 0px var(--shadow-color);
+        margin-bottom: 1.5rem;
+      }
+
+      .letter {
+        display: inline-block;
+        animation: letterBounce 1.5s ease-in-out infinite;
+        transform-origin: bottom;
+      }
+
+      /* Sequential Delays for Bouncing */
+      .letter:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .letter:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .letter:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .letter:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .letter:nth-child(5) {
+        animation-delay: 0.4s;
+      }
+      .letter:nth-child(6) {
+        animation-delay: 0.5s;
+      }
+      .letter:nth-child(7) {
+        animation-delay: 0.6s;
+      }
+      .letter:nth-child(8) {
+        animation-delay: 0.7s;
+      }
+      .letter:nth-child(9) {
+        animation-delay: 0.8s;
+      }
+
+      @keyframes letterBounce {
+        0%,
+        20%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        10% {
+          transform: translateY(-20px) scale(1.1);
+          color: var(--accent-red);
+        }
+      }
+
+      /* Progress Bar */
+      .progress-container {
+        width: 200px;
+        height: 6px;
+        background: rgba(0, 35, 102, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-bar {
+        position: absolute;
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--royal-blue),
+          var(--accent-red)
+        );
+        border-radius: 10px;
+        transition: width 0.1s linear;
+      }
+
+      /* Main Content Reveal */
+      #main-content {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 1s ease-out,
+          transform 1s ease-out;
+        padding: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      #main-content.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Basic Page Styling */
+      header {
+        padding: 40px 0;
+        border-bottom: 2px solid #eee;
+      }
+
+      .hero {
+        margin-top: 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        color: var(--royal-blue);
+        margin-bottom: 20px;
+      }
+
+      .btn {
+        background: var(--royal-blue);
+        color: white;
+        padding: 15px 35px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        box-shadow: 0 4px 15px var(--shadow-color);
+        transition: transform 0.2s;
+      }
+
+      .btn:hover {
+        transform: scale(1.05);
+      }
+
+      /* Responsive Tweaks */
+      @media (max-width: 600px) {
+        .brand-text {
+          gap: 2px;
+        }
+        .progress-container {
+          width: 150px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Preloader Section -->
+    <div id="preloader">
+      <div class="logo-wrapper">
+        <!-- Stylized Company Logo -->
+        <!-- <div class="company-logo">
+          <div class="logo-initials">
+            <img src="images/logoo.png" width="100%" alt="" />
+          </div>
+          <div class="logo-accent"></div>
+        </div> -->
+      </div>
+
+      <div class="brand-text" id="brandText">
+        <span class="letter">S</span>
+        <span class="letter">t</span>
+        <span class="letter">a</span>
+        <span class="letter">r</span>
+        <span class="letter" style="margin-left: 10px">L</span>
+        <span class="letter">o</span>
+        <span class="letter">n</span>
+        <span class="letter">g</span>
+        <span class="letter">m</span>
+        <span class="letter">a</span>
+        <span class="letter">n</span>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Main Page Content (Hidden Initially) -->
+    <main id="main-content">
+      <header>
+        <h2 style="color: #002366; font-family: &quot;Fredoka One&quot;">
+          Book Haven
+        </h2>
+      </header>
+      <section class="hero">
+        <h1>Welcome to the Magic of Reading</h1>
+        <p style="font-size: 1.2rem; color: #555; margin-bottom: 30px">
+          Discover thousands of stories curated specifically for young minds.
+        </p>
+        <a href="#" class="btn">Explore Collections</a>
+
+        <div
+          style="
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+          "
+        >
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 15px;
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            "
+          >
+            <h3 style="color: #e63946">Picture Books</h3>
+            <p>For the little ones.</p>
+          </div>
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 15px;
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            "
+          >
+            <h3 style="color: #e63946">Teen Fiction</h3>
+            <p>Adventures await.</p>
+          </div>
+          <div
+            style="
+              background: white;
+              padding: 20px;
+              border-radius: 15px;
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            "
+          >
+            <h3 style="color: #e63946">Educational</h3>
+            <p>Learn something new.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const preloader = document.getElementById("preloader");
+        const progressBar = document.getElementById("progressBar");
+        const mainContent = document.getElementById("main-content");
+
+        const totalDuration = 5000; // 5 Seconds
+        const intervalTime = 50; // Update every 50ms
+        let currentTime = 0;
+
+        // Start Progress Bar Animation
+        const timer = setInterval(() => {
+          currentTime += intervalTime;
+          const progress = (currentTime / totalDuration) * 100;
+          progressBar.style.width = progress + "%";
+
+          if (currentTime >= totalDuration) {
+            clearInterval(timer);
+            revealContent();
+          }
+        }, intervalTime);
+
+        function revealContent() {
+          // Fade out preloader
+          preloader.classList.add("hidden");
+
+          // Allow scrolling again
+          document.body.style.overflow = "auto";
+
+          // Reveal main content with a slight delay for smooth transition
+          setTimeout(() => {
+            mainContent.classList.add("visible");
+            // Remove preloader from DOM to improve performance after reveal
+            setTimeout(() => {
+              preloader.style.display = "none";
+            }, 800);
+          }, 200);
+        }
+      });
+    </script>
+  </body>
+</html>

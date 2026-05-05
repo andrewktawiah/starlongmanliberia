@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Star Longman | Distinguished Alliance Partners</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(145deg, #f4f7fc 0%, #eef2f8 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+      }
+
+      /* ========== ALLIANCE SECTION (UNIQUE CLASS NAMES) ========== */
+      .alliance-showcase {
+        width: 80%;
+        height: 20vh;
+        min-height: 170px;
+        max-height: 210px;
+
+        border-radius: 32px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 40px -14px rgba(8, 35, 70, 0.4);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .alliance-showcase:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 28px 48px -18px rgba(8, 35, 70, 0.5);
+      }
+
+      /* Animated Border (meeting from both ends) */
+      .alliance-showcase::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 2.5px;
+        background: linear-gradient(90deg, #e03a3a, #ffb457, #e03a3a);
+        animation: glideFromLeft 4.2s ease-in-out infinite;
+        z-index: 4;
+        border-radius: 2px;
+      }
+
+      .alliance-showcase::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        width: 0%;
+        height: 2.5px;
+        background: linear-gradient(270deg, #0a2b5e, #2a6eff, #0a2b5e);
+        animation: glideFromRight 4.2s ease-in-out infinite;
+        z-index: 4;
+        border-radius: 2px;
+      }
+
+      @keyframes glideFromLeft {
+        0% {
+          width: 0%;
+          left: 0;
+          opacity: 0.6;
+        }
+        45% {
+          width: 48%;
+          left: 0;
+          opacity: 1;
+        }
+        55% {
+          width: 48%;
+          left: 0;
+        }
+        100% {
+          width: 0%;
+          left: 100%;
+          opacity: 0.6;
+        }
+      }
+
+      @keyframes glideFromRight {
+        0% {
+          width: 0%;
+          right: 0;
+          opacity: 0.6;
+        }
+        45% {
+          width: 48%;
+          right: 0;
+          opacity: 1;
+        }
+        55% {
+          width: 48%;
+          right: 0;
+        }
+        100% {
+          width: 0%;
+          right: 100%;
+          opacity: 0.6;
+        }
+      }
+
+      /* Decorative Dots Cluster (Right side - elegant) */
+      .ornament-dots {
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        z-index: 3;
+      }
+
+      .ornament-dots span {
+        width: 4px;
+        height: 4px;
+        background: rgba(224, 58, 58, 0.45);
+        border-radius: 50%;
+        transition: all 0.3s;
+      }
+
+      .alliance-showcase:hover .ornament-dots span {
+        background: #e03a3a;
+        box-shadow: 0 0 8px #e03a3a;
+      }
+
+      /* Marquee Carousel (Slow Right ➔ Left) */
+      .alliance-carousel {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 0 1.2rem;
+      }
+
+      .marquee-track {
+        display: flex;
+        align-items: center;
+        gap: 2.8rem;
+        white-space: nowrap;
+        animation: smoothMarquee 38s linear infinite;
+        will-change: transform;
+      }
+
+      @keyframes smoothMarquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Partner Entity Card (unique naming) */
+      .alliance-entity {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(5px);
+        padding: 0.6rem 2rem;
+        border-radius: 60px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+        transition: all 0.35s ease;
+        border: 1px solid rgba(224, 58, 58, 0.18);
+        cursor: default;
+      }
+
+      .alliance-entity:hover {
+        transform: translateY(-4px) scale(1.02);
+        background: #ffffff;
+        border-color: #e03a3a;
+        box-shadow: 0 14px 24px -10px rgba(224, 58, 58, 0.28);
+      }
+
+      /* Emblem / Logo Icon */
+      .entity-emblem {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #0a2b5e, #1f4788);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s;
+        color: white;
+        font-size: 1.3rem;
+      }
+
+      .alliance-entity:hover .entity-emblem {
+        background: #e03a3a;
+        transform: rotate(3deg) scale(1.06);
+        box-shadow: 0 0 12px rgba(224, 58, 58, 0.5);
+      }
+
+      .entity-title {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #0a2b5e;
+        letter-spacing: 0.2px;
+        transition: color 0.25s;
+      }
+
+      .alliance-entity:hover .entity-title {
+        color: #e03a3a;
+      }
+
+      /* Responsive Adjustments */
+      @media (max-width: 1200px) {
+        .alliance-showcase {
+          width: 86%;
+          height: 18vh;
+          min-height: 155px;
+        }
+        .entity-title {
+          font-size: 0.85rem;
+        }
+        .entity-emblem {
+          width: 36px;
+          height: 36px;
+          font-size: 1rem;
+        }
+        .alliance-entity {
+          padding: 0.45rem 1.6rem;
+          gap: 10px;
+        }
+        .marquee-track {
+          gap: 2.2rem;
+        }
+      }
+
+      @media (max-width: 850px) {
+        .alliance-showcase {
+          width: 94%;
+          height: auto;
+          min-height: 140px;
+          border-radius: 26px;
+        }
+        .alliance-carousel {
+          padding: 0 0.8rem;
+        }
+        .entity-title {
+          font-size: 0.75rem;
+        }
+        .entity-emblem {
+          width: 32px;
+          height: 32px;
+          font-size: 0.9rem;
+        }
+        .alliance-entity {
+          padding: 0.35rem 1.2rem;
+          gap: 8px;
+        }
+        .marquee-track {
+          gap: 1.6rem;
+        }
+        .ornament-dots {
+          right: 12px;
+          gap: 5px;
+        }
+      }
+
+      @media (max-width: 550px) {
+        .entity-title {
+          font-size: 0.65rem;
+        }
+        .entity-emblem {
+          width: 28px;
+          height: 28px;
+          font-size: 0.75rem;
+        }
+        .alliance-entity {
+          padding: 0.25rem 0.9rem;
+          gap: 6px;
+        }
+        .marquee-track {
+          gap: 1.2rem;
+        }
+        .alliance-showcase {
+          min-height: 125px;
+        }
+        .ornament-dots span {
+          width: 3px;
+          height: 3px;
+        }
+      }
+
+      /* Optional hover glow enhancement */
+      .alliance-showcase {
+        transition: all 0.3s;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="alliance-showcase">
+      <!-- Decorative dots (6 dots) -->
+      <div class="ornament-dots">
+        <span></span><span></span><span></span><span></span><span></span
+        ><span></span>
+      </div>
+
+      <!-- Slow Marquee (right ➔ left) -->
+      <div class="alliance-carousel">
+        <div class="marquee-track">
+          <!-- Distinguished Partner 1: NNF -->
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-book-open"></i></div>
+            <span class="entity-title">NNF</span>
+          </div>
+          <!-- Partner 2: PEARSON -->
+          <div class="alliance-entity">
+            <div class="entity-emblem">
+              <i class="fas fa-globe-americas"></i>
+            </div>
+            <span class="entity-title">Pearson</span>
+          </div>
+          <!-- Partner 3: TONAD -->
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-chalkboard"></i></div>
+            <span class="entity-title">Tonad</span>
+          </div>
+          <!-- Partner 4: Macmillan -->
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-school"></i></div>
+            <span class="entity-title">Macmillan</span>
+          </div>
+          <!-- Partner 5: Oxford University Press -->
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-university"></i></div>
+            <span class="entity-title">Oxford</span>
+          </div>
+          <!-- Partner 6: Cambridge -->
+          <div class="alliance-entity">
+            <div class="entity-emblem">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span class="entity-title">Cambridge</span>
+          </div>
+          <!-- Partner 7: Longman (Legacy) -->
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-feather-alt"></i></div>
+            <span class="entity-title">Longman</span>
+          </div>
+          <!-- Duplicate set for seamless infinite loop -->
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-book-open"></i></div>
+            <span class="entity-title">NNF</span>
+          </div>
+          <div class="alliance-entity">
+            <div class="entity-emblem">
+              <i class="fas fa-globe-americas"></i>
+            </div>
+            <span class="entity-title">Pearson</span>
+          </div>
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-chalkboard"></i></div>
+            <span class="entity-title">Tonad</span>
+          </div>
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-school"></i></div>
+            <span class="entity-title">Macmillan</span>
+          </div>
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-university"></i></div>
+            <span class="entity-title">Oxford</span>
+          </div>
+          <div class="alliance-entity">
+            <div class="entity-emblem">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span class="entity-title">Cambridge</span>
+          </div>
+          <div class="alliance-entity">
+            <div class="entity-emblem"><i class="fas fa-feather-alt"></i></div>
+            <span class="entity-title">Longman</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
